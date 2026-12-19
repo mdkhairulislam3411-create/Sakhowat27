@@ -1,0 +1,2 @@
+// Firebase Console > Project settings > Your apps থেকে বাকি মান পূরণ করুন.
+export const firebaseConfig={apiKey:"AIzaSyAVHfGX9nbkABIDnmw-qzF4WH2XVPRJof8",authDomain:"online-dokan-35d8a.firebaseapp.com",projectId:"online-dokan-35d8a",storageBucket:"online-dokan-35d8a.firebasestorage.app",messagingSenderId:"PASTE_MESSAGING_SENDER_ID",appId:"PASTE_APP_ID"};

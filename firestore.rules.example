@@ -1,0 +1,16 @@
+// Example only. Existing User Panel rules-এর সঙ্গে merge/test করুন.
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function admin() {
+   return request.auth != null
+    && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+    && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == "admin"
+    && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+  }
+  match /admins/{uid} { allow read: if request.auth != null && request.auth.uid == uid; allow write: if false; }
+  match /products/{id} { allow read: if true; allow create,update,delete: if admin(); }
+  match /orders/{id} { allow create: if request.auth != null; allow read,update,delete: if admin(); }
+  match /users/{uid} { allow read: if admin() || (request.auth != null && request.auth.uid == uid); allow create,update: if request.auth != null && request.auth.uid == uid; allow delete: if admin(); }
+ }
+}
